@@ -15,6 +15,11 @@ import helmet from 'helmet';
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
 
+// Server rendering gets environment.json from disk. Fetching it from the site's own public URL
+// went through DNS on every render, and a short DNS hiccup on the server answered 500.
+const environmentPath = resolve(browserDistFolder, 'environment.json');
+const environment = existsSync(environmentPath) ? JSON.parse(readFileSync(environmentPath, 'utf-8')) : undefined;
+
 const app = express();
 app.use(
   helmet({
@@ -122,7 +127,7 @@ app.use(
  */
 app.use((req, res, next) => {
   angularApp
-    .handle(req)
+    .handle(req, { environment })
     .then(response => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });
