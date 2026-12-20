@@ -13,6 +13,11 @@
       <router-outlet #outlet="outlet" (activate)="onRouteActivate(outlet, content)" />
     </div>
   </div>
+  <footer class="legal">
+    @for (link of legalLinks(); track link.href) {
+      <a [href]="link.href">{{ link.label }}</a>
+    }
+  </footer>
 </div>
 
 <div class="preload-container">

@@ -3,6 +3,7 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   HostListener,
   inject,
@@ -22,9 +23,16 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { RectParticle } from 'confetti.ts';
+import { environment } from 'ng-dynamic-mf/environment';
 import { Subscription } from 'rxjs';
 
-import { PreloadService, MenuService, randomInt, ThemeService } from '@awdlab/shared';
+import {
+  PreloadService,
+  MenuService,
+  randomInt,
+  ThemeService,
+  TranslationService,
+} from '@awdlab/shared';
 
 import { BgComponent } from '../bg/bg.component';
 import { MenuComponent } from '../menu/menu.component';
@@ -56,6 +64,15 @@ export class BaseComponent implements AfterViewInit, OnInit, OnDestroy {
   private readonly _menuService = inject(MenuService);
   private readonly _preloadService = inject(PreloadService);
   private readonly _router = inject(Router);
+  private readonly _lang = inject(TranslationService).currentLang;
+  private readonly _legalBase = `https://account.${environment['appUrl']}`;
+  protected readonly legalLinks = computed(() => {
+    const de = this._lang() === 'de';
+    return [
+      { href: `${this._legalBase}/impressum`, label: de ? 'Impressum' : 'Imprint' },
+      { href: `${this._legalBase}/privacy`, label: de ? 'Datenschutz' : 'Privacy' },
+    ];
+  });
   private _prevActiveRoute = '';
   private _loaded = false;
   protected readonly menuOpen: Signal<boolean>;
