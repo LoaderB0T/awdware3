@@ -119,8 +119,9 @@ $phoneMenuButtonHeight: 60px;
 
 .legal {
   position: fixed;
-  right: 12px;
-  bottom: 6px;
+  // Clear of the content's scrollbars (right and bottom).
+  right: calc(vars.$scrollbarWidth + 12px);
+  bottom: calc(vars.$scrollbarWidth + 6px);
   z-index: 3;
   display: flex;
   gap: 12px;
