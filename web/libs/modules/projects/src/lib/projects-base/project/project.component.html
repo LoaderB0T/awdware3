@@ -22,7 +22,9 @@
     <hr />
     <div class="info">
       <div class="icon-language">
-        <i aria-hidden="true" class="devicon-{{ toLanguageIcon(repoInfo.language) }} colored"></i>
+        @if (toLanguageIcon(repoInfo.language); as icon) {
+          <img class="language-logo" alt="" src="assets/home/img/logo_{{ icon }}.svg" />
+        }
         {{ repoInfo.language }}
       </div>
 

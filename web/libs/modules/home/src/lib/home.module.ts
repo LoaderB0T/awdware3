@@ -4,7 +4,7 @@ import { HtmlHeadService } from 'ng-dynamic-mf';
 import { DynamicTranslationService } from 'ng-dynamic-mf/translate';
 
 import { AnalyticsService } from '@awdlab/analytics';
-import { analytics, analyticsReplay, font_montserrat } from '@awdlab/externals';
+import { analytics, analyticsReplay } from '@awdlab/externals';
 
 import { routes } from './routes';
 
@@ -17,7 +17,6 @@ export class HomeModule {
     htmlHeadService: HtmlHeadService,
     dynamicTranslationService: DynamicTranslationService
   ) {
-    htmlHeadService.addElement(font_montserrat);
     if (!inject(AnalyticsService).disableAnalytics) {
       htmlHeadService.addElement(analytics);
       htmlHeadService.addElement(analyticsReplay);

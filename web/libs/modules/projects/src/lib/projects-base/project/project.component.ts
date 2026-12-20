@@ -50,16 +50,16 @@ export class ProjectComponent implements OnInit {
     this.repoInfo.set(repoInfo);
   }
 
-  // https://devicon.dev/
+  /** A logo from the home module's assets (`assets/home/img/logo_<name>.svg`), or '' for none. */
   public toLanguageIcon(language: string): string {
     if (!language) {
       return '';
     }
     switch (language.toLowerCase()) {
       case 'c++':
-        return 'cplusplus-plain';
+        return 'cpp';
       case 'typescript':
-        return 'typescript-original';
+        return 'ts';
       default:
         return '';
     }

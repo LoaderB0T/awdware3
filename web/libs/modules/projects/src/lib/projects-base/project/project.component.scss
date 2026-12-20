@@ -34,6 +34,10 @@
       align-items: center;
       gap: 8px;
     }
+    .language-logo {
+      height: 1.25em;
+      width: auto;
+    }
     .stars {
       .filled {
         color: vars.$colorAccent2;
