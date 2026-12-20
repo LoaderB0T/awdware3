@@ -1,12 +1,25 @@
-import { Component, effect, inject, signal, DOCUMENT } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  signal,
+  DOCUMENT,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import tablerBulb from '@iconify/icons-tabler/bulb.js';
+import tablerLanguage from '@iconify/icons-tabler/language.js';
+import tablerMenu from '@iconify/icons-tabler/menu-2.js';
 
 import { AnalyticsService } from '@awdlab/analytics';
+import { JigIcon } from '@awdlab/jig/icon';
 import { MenuItem, MenuService, ThemeService, TranslationService } from '@awdlab/shared';
 
 @Component({
   standalone: true,
   selector: 'awd-menu',
+  imports: [JigIcon],
   templateUrl: 'menu.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['menu.component.scss'],
 })
 export class MenuComponent {
@@ -16,6 +29,10 @@ export class MenuComponent {
   private readonly _analyticsService = inject(AnalyticsService);
   private readonly _document = inject(DOCUMENT);
   private readonly _window = this._document.defaultView;
+
+  protected readonly iconLanguage = tablerLanguage;
+  protected readonly iconTheme = tablerBulb;
+  protected readonly iconMenu = tablerMenu;
 
   public readonly menuItems = this._menuService.menuItems;
   public readonly menuOpen = this._menuService.menuOpen;
@@ -37,7 +54,9 @@ export class MenuComponent {
     this._analyticsService.analytics.track(`menu.itemClicked.${menuItem.id}`, {
       from: this._window?.location.pathname ?? '',
     });
-    menuItem.action(event ? (event.target as HTMLElement) : null);
+    // The icon, not the svg path inside it: projects bounces the clicked element.
+    const target = event?.target as Element | undefined;
+    menuItem.action((target?.closest('jig-icon') ?? target ?? null) as HTMLElement | null);
     if (this._menuService.menuOpen()) {
       this.closeMenu();
     }
@@ -62,11 +81,11 @@ export class MenuComponent {
   }
 
   public switchTheme() {
-    const theme = this._themeService.selectedTheme().name;
+    const theme = this._themeService.themeName();
     this._themeService.changeTheme(theme === 'light' ? 'dark' : 'light');
     this._analyticsService.analytics.track('menu.switchTheme', {
       from: theme,
-      to: this._themeService.selectedTheme().name,
+      to: this._themeService.themeName(),
     });
   }
 }

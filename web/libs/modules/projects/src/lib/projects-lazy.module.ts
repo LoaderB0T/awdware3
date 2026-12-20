@@ -6,6 +6,8 @@ import { RouterEntryService } from 'ng-dynamic-mf';
 
 import { MenuItem, MenuService } from '@awdlab/shared';
 
+import { blockIcon, blockQuestionIcon } from './block-icons';
+
 const routes: Routes = [
   {
     path: 'projects',
@@ -35,8 +37,8 @@ export class ProjectsLazyModule {
     const menuItems: MenuItem[] = [
       {
         id: 'projects',
-        icon: 'block-question',
-        iconActive: 'block',
+        icon: blockQuestionIcon,
+        iconActive: blockIcon,
         title: 'Projects',
         action: target => {
           router.navigate(['projects'], { preserveFragment: true });

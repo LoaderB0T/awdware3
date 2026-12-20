@@ -10,12 +10,12 @@
 }
 
 @mixin dark {
-  :host-context(.theme-dark) & {
+  :host-context(.dark) & {
     @content;
   }
 }
 @mixin light {
-  :host-context(.theme-light) & {
+  :host-context(html:not(.dark)) & {
     @content;
   }
 }

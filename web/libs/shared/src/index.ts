@@ -1,8 +1,6 @@
 export * from './lib/components/card/card.component';
 
-export * from './lib/directives/tooltip.directive';
-
-export * from './lib/models/theme.model';
+export * from './lib/theme/awdware.theme';
 export * from './lib/models/menu-item.model';
 
 export * from './lib/services/cookie.service';

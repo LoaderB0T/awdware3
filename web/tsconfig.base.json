@@ -12,42 +12,25 @@
     "importHelpers": true,
     "target": "es2020",
     "module": "esnext",
-    "lib": [
-      "es2017",
-      "dom"
-    ],
+    "lib": ["es2017", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@awdlab/analytics": [
-        "libs/analytics/src/index.ts"
-      ],
-      "@awdlab/bootstrap": [
-        "libs/bootstrap/src/index.ts"
-      ],
-      "@awdlab/externals": [
-        "libs/externals/src/index.ts"
-      ],
-      "@awdlab/home": [
-        "libs/modules/home/src/index.ts"
-      ],
-      "@awdlab/projects": [
-        "libs/modules/projects/src/index.ts"
-      ],
-      "@awdlab/shared": [
-        "libs/shared/src/index.ts"
-      ],
-      "@awdlab/styles": [
-        "libs/styles/src/index.ts"
-      ],
-      "@awdlab/timeline": [
-        "libs/modules/timeline/src/index.ts"
-      ]
-    }
+      "@awdlab/analytics": ["libs/analytics/src/index.ts"],
+      "@awdlab/bootstrap": ["libs/bootstrap/src/index.ts"],
+      "@awdlab/externals": ["libs/externals/src/index.ts"],
+      "@awdlab/home": ["libs/modules/home/src/index.ts"],
+      "@awdlab/projects": ["libs/modules/projects/src/index.ts"],
+      "@awdlab/shared": ["libs/shared/src/index.ts"],
+      "@awdlab/styles": ["libs/styles/src/index.ts"],
+      "@awdlab/timeline": ["libs/modules/timeline/src/index.ts"]
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
-  "exclude": [
-    "node_modules",
-    "tmp"
-  ]
+  "exclude": ["node_modules", "tmp"]
 }

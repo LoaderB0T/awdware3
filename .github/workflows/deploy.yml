@@ -1,0 +1,103 @@
+name: Deploy to awdserver
+
+# The image is built here, not on the server — the root server has too little RAM
+# to build alongside the other apps. CI pushes to GHCR, the SSH step only pulls and
+# restarts.
+#
+# - Every push to main → `:test` → https://awdtest.de (awdware-secrets/test/awdware).
+# - Prod only by hand: Actions → "Deploy to awdserver" → Run workflow → target "prod"
+#   → `:latest` → https://awdlab.dev (awdware-secrets/prod/awdware).
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to deploy"
+        type: choice
+        options: ["test", "prod"]
+        default: "test"
+
+env:
+  IMAGE: ghcr.io/loaderb0t/awdware3 # ghcr names must be lowercase; repository_owner is LoaderB0T
+  # Pushes always go to test; only a manual run with target "prod" goes to prod.
+  TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'test' }}
+
+# One deploy per target at a time (queued, not cancelled).
+concurrency:
+  group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.target || 'test' }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          # Google's Docker Hub mirror: anonymous Docker Hub pulls from shared runners hit 429 rate limits.
+          driver-opts: image=mirror.gcr.io/moby/buildkit:buildx-stable-1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: web
+          push: true
+          # Single arch — the server is amd64 and multi-arch doubles build time.
+          platforms: linux/amd64
+          tags: |
+            ${{ env.IMAGE }}:${{ env.TARGET == 'prod' && 'latest' || 'test' }}
+            ${{ env.IMAGE }}:${{ github.sha }}
+          # Layer cache lives in the Actions cache, so unchanged deps skip reinstall.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    # The Infisical identity github-deploy only accepts jobs in this environment (OIDC subject).
+    environment: awdserver
+    # Declaring permissions turns off the rest: packages:read keeps github.token able to pull from GHCR on the server.
+    permissions:
+      id-token: write
+      packages: read
+
+    steps:
+      # ADDRESS, SSH_USER and SSH_KEY come from the Infisical project awdlab-deploy (env prod), masked in logs.
+      - name: Fetch deploy credentials from Infisical
+        uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d # v1.0.18
+        with:
+          method: oidc
+          identity-id: 3d53e6e5-8ddf-4270-96b8-b6f839e469e7
+          project-id: 2bca0a52-2765-47a2-af4a-c0c39285b2eb
+          env-slug: prod
+
+      - name: Deploy to ${{ env.TARGET }} with GITHUB_TOKEN
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          host: ${{ env.ADDRESS }}
+          username: ${{ env.SSH_USER }}
+          key: ${{ env.SSH_KEY }}
+          envs: GITHUB_TOKEN # Forwards to remote — update.ps1 logs in to GHCR with it
+          script: |
+            cd /srv/git/awdware-secrets/${{ env.TARGET }}/awdware
+            # One deploy at a time on the server: parallel runs overwrite each other's ghcr login and collide in containerd.
+            flock -w 600 /tmp/awdserver-deploy.lock pwsh update.ps1

@@ -7,8 +7,9 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:application",
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/host",
         "index": "apps/host/src/index.html",
@@ -40,9 +41,7 @@
         ],
         "styles": [
           "apps/host/src/styles.scss",
-          "libs/modules/projects/src/public.scss",
-          "libs/styles/src/lib/fa/css/fontawesome.min.css",
-          "libs/styles/src/lib/fa/css/light.min.css"
+          "libs/modules/projects/src/public.scss"
         ],
         "scripts": [],
         "stylePreprocessorOptions": {
@@ -76,8 +75,7 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "lint": {
       "executor": "nx:run-commands",
@@ -86,15 +84,12 @@
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/apps/host"],
-      "options": {
-        "jestConfig": "apps/host/jest.config.ts",
-        "tsConfig": "apps/host/tsconfig.spec.json"
-      }
+      "outputs": ["{workspaceRoot}/coverage/apps/host"]
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "configurations": {
         "production": {
           "buildTarget": "host:build:production"
@@ -103,8 +98,9 @@
           "buildTarget": "host:build:development"
         }
       },
-      "defaultConfiguration": "development",
-      "continuous": true
+      "readyWhen": {
+        "signal": true
+      }
     }
   }
 }
