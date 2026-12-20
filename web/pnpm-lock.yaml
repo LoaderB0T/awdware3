@@ -35,6 +35,9 @@ importers:
       '@angular/ssr':
         specifier: 21.1.1
         version: 21.1.1(94a136d07c0d268ba35041e7dd9ebce8)
+      '@awdlab/account':
+        specifier: 0.3.0
+        version: 0.3.0(hono@4.11.5)
       '@ngx-translate/core':
         specifier: ^17.0.0
         version: 17.0.0(@angular/common@21.1.1(@angular/core@21.1.1(@angular/compiler@21.1.1)(rxjs@7.8.2)(zone.js@0.15.0))(rxjs@7.8.2))(@angular/core@21.1.1(@angular/compiler@21.1.1)(rxjs@7.8.2)(zone.js@0.15.0))
@@ -531,6 +534,21 @@ packages:
 
   '@asamuzakjp/css-color@3.2.0':
     resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
+
+  '@awdlab/account@0.3.0':
+    resolution: {integrity: sha512-ooMR9sYW8kLzcMhFh2dv08lyoKo0X5Pkh70phemqHA3u0JdfwK0JVu9s+7QNkH6ylCq6PrbldUej8B7rjkyACQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      hono: '>=4'
+      supertokens-node: ^21.1.2
+      supertokens-web-js: ^0.14.0
+    peerDependenciesMeta:
+      hono:
+        optional: true
+      supertokens-node:
+        optional: true
+      supertokens-web-js:
+        optional: true
 
   '@awdware/eslint-config-angular@2.0.0':
     resolution: {integrity: sha512-8z+Np/21fo/WCOLGYeHrKff3ZSX48vJRLYWAUUuvmjHqupj5QPLP2cXDz2XTYcBk6vNvgZV4otY3euTuBHEIiw==}
@@ -5087,6 +5105,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   immutable@5.1.4:
@@ -8652,6 +8671,10 @@ snapshots:
       '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
       '@csstools/css-tokenizer': 3.0.4
       lru-cache: 10.4.3
+
+  '@awdlab/account@0.3.0(hono@4.11.5)':
+    optionalDependencies:
+      hono: 4.11.5
 
   '@awdware/eslint-config-angular@2.0.0(@awdware/eslint-config-base@2.1.1(@types/eslint__js@8.42.3)(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.53.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1)))(eslint-plugin-unused-imports@4.3.0(@typescript-eslint/eslint-plugin@8.53.1(@typescript-eslint/parser@8.53.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1)))(eslint@9.39.2(jiti@2.6.1))(typescript-eslint@8.53.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3)))(angular-eslint@21.1.0(@angular/cli@21.1.1(@types/node@25.0.10)(chokidar@5.0.0)(hono@4.11.5))(chokidar@5.0.0)(eslint@9.39.2(jiti@2.6.1))(typescript-eslint@8.53.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(typescript@5.9.3))':
     dependencies:
