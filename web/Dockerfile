@@ -22,6 +22,8 @@ COPY --from=builder /app/dist/apps/host ./
 # environment.json differs per target: the deployment mounts it over this default.
 ENV NODE_ENV=production
 ENV PORT=80
+# The node image ships an unprivileged `node` user; docker still lets it bind port 80.
+USER node
 CMD ["node", "server/server.mjs"]
 
 EXPOSE 80
