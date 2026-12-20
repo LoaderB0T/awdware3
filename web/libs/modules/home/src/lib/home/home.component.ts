@@ -7,14 +7,18 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import tablerPlayerTrackNext from '@iconify/icons-tabler/player-track-next.js';
+import tablerRotateClockwise from '@iconify/icons-tabler/rotate-clockwise.js';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Typed } from 'typed.ts';
 
 import { AnalyticsService } from '@awdlab/analytics';
-import { PreloadService, TranslationService } from '@awdlab/shared';
+import { JigButton } from '@awdlab/jig/button';
+import { JigIcon } from '@awdlab/jig/icon';
+import { TranslationService } from '@awdlab/shared';
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, JigButton, JigIcon],
   selector: 'awd-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
@@ -40,6 +44,9 @@ export class HomeComponent implements OnInit {
   protected readonly typing2 = this._typing2.text;
   protected readonly typing3 = this._typing3.text;
 
+  protected readonly iconSkip = tablerPlayerTrackNext;
+  protected readonly iconRestart = tablerRotateClockwise;
+
   protected readonly skip = signal(false);
   protected readonly done = signal(false);
   protected readonly fillerLines = computed(() =>
@@ -47,10 +54,6 @@ export class HomeComponent implements OnInit {
     // needs to have unique values, to track in the template
     [...new Array(3 - this.typing1().split('\n').length)].map((_, i) => i)
   );
-
-  constructor() {
-    inject(PreloadService).addIcons(['forward', 'rotate-right']);
-  }
 
   private async prepareTyping() {
     await Promise.all([

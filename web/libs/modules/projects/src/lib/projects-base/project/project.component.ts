@@ -9,8 +9,11 @@ import {
   signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import tablerStar from '@iconify/icons-tabler/star.js';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+import { JigButton } from '@awdlab/jig/button';
+import { JigIcon } from '@awdlab/jig/icon';
 import { CardComponent } from '@awdlab/shared';
 
 import { RepoInfo } from '../../models/compact-repo-info.model';
@@ -18,7 +21,7 @@ import { RepoInfoService } from '../../services/repo-info.service';
 import { Project } from '../projects';
 
 @Component({
-  imports: [TranslatePipe, CardComponent],
+  imports: [TranslatePipe, CardComponent, JigButton, JigIcon],
   selector: 'awd-project',
   templateUrl: './project.component.html',
   styleUrls: ['./project.component.scss'],
@@ -27,6 +30,7 @@ import { Project } from '../projects';
 export class ProjectComponent implements OnInit {
   private readonly _repoInfoService = inject(RepoInfoService);
   private readonly _translateService = inject(TranslateService);
+  protected readonly iconStar = tablerStar;
   public readonly repoInfo = signal<RepoInfo | null>(null);
   public readonly lang: Signal<string | null>;
 

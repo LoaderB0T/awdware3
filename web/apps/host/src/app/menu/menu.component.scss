@@ -99,7 +99,7 @@ $activeItemMarkerHeight: $itemHeight + $itemGap;
   @include vars.not-phone {
     display: none;
   }
-  i {
+  jig-icon {
     @include vars.clickable;
     font-size: 44px;
   }

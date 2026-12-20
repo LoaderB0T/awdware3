@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { inject, NgModule } from '@angular/core';
 import { Router, RouterModule, Routes } from '@angular/router';
+import tablerTimelineEvent from '@iconify/icons-tabler/timeline-event.js';
+import tablerTimeline from '@iconify/icons-tabler/timeline.js';
 import { RouterEntryService } from 'ng-dynamic-mf';
 
 import { IsProdService, MenuItem, MenuService } from '@awdlab/shared';
@@ -24,8 +26,8 @@ export class TimelineLazyModule {
     const menuItems: MenuItem[] = [
       {
         id: 'timeline',
-        icon: 'timeline',
-        iconActive: 'timeline-arrow',
+        icon: tablerTimeline,
+        iconActive: tablerTimelineEvent,
         title: 'Timeline',
         action: () => {
           router.navigate(['timeline'], { preserveFragment: true });

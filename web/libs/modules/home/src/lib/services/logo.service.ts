@@ -13,7 +13,7 @@ export class LogoService {
 
   constructor() {
     const themeService = inject(ThemeService);
-    this._isLightTheme = computed(() => themeService.selectedTheme().name === 'light');
+    this._isLightTheme = computed(() => themeService.isLightTheme());
   }
 
   public getIconName(icon: IconMetadata): Signal<string> {

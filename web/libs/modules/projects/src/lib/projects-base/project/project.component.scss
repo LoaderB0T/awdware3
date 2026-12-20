@@ -35,6 +35,9 @@
       gap: 8px;
     }
     .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
       .filled {
         color: vars.$colorAccent2;
       }

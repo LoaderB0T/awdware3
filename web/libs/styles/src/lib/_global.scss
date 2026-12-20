@@ -1,5 +1,27 @@
 @use 'vars';
 
+// The palette is the jig theme's (libs/shared/src/lib/theme/awdware.theme.ts); jig puts `dark` on <html>.
+:root {
+  --colorBg1: var(--jig-color-background-base);
+  --colorBg2: var(--jig-color-background-alt);
+  --colorBg3: var(--jig-color-border);
+  --colorBgHighlight: var(--jig-color-highlight-base);
+  --colorBgHighlight_001: var(--jig-color-highlight-faint);
+  --colorBgHighlight_03: var(--jig-color-highlight-medium);
+  --colorBgHighlight_05: var(--jig-color-highlight-strong);
+  --colorContent1: var(--jig-color-text-base);
+  --colorContent2: var(--jig-color-text-muted);
+  --colorContent3: var(--jig-color-text-subtle);
+  --colorAccent1: var(--jig-color-primary);
+  --colorAccent2: var(--jig-color-secondary);
+  --colorError: var(--jig-color-error);
+  --lightnessContrastFactor: 0.9;
+}
+
+:root.dark {
+  --lightnessContrastFactor: 1.1;
+}
+
 * {
   font-family: vars.$fontFamily;
 }
@@ -58,7 +80,7 @@ body:has(.modal-is-open) {
   }
 }
 
-a {
+a:where(:not(.jig-button-root)) {
   text-decoration: none;
   color: vars.$colorContent1;
 }
@@ -170,71 +192,15 @@ $scollbarThumbHover: vars.$colorContent1;
   }
 }
 
-button {
+// jig buttons are styled by the theme; an unlayered reset would beat it.
+button:where(:not(.jig-button-root)) {
   all: unset;
-  &.button {
-    @include vars.gradient-bg;
-    padding: 10px 15px;
-    border-radius: 2px;
-    color: vars.$colorBg1;
-    font-weight: bold;
-  }
-  &.fancy-button {
-    @include blurOver;
-    transition: transform vars.$tranNormalLinear;
-    &:hover {
-      transform: scale(1.1);
-    }
-  }
 }
 
 hr {
   width: 100%;
   border: none;
   border-top: 1px solid vars.$colorBg3;
-}
-
-$tooltipBorderSize: 5px;
-$tooltipBorder: $tooltipBorderSize vars.$colorContent1 solid;
-
-.tooltip,
-.tooltip::before,
-.tooltip::after {
-  position: absolute;
-  background-color: vars.$colorBg1;
-  font-size: var(--tooltipFontSize);
-  padding: var(--tooltipPadding);
-  border-top: $tooltipBorder;
-  border-bottom: $tooltipBorder;
-}
-
-.tooltip {
-  background-color: vars.$colorBg1;
-  color: vars.$colorContent1;
-  opacity: 0;
-  pointer-events: none;
-  user-select: none;
-  transition: opacity vars.$tranNormalLinear;
-  z-index: 3;
-  &.visible {
-    opacity: 1;
-  }
-  &::before,
-  &::after {
-    content: '!';
-    color: vars.$colorBg1;
-    top: -$tooltipBorderSize;
-    transform: skewX(-12deg) translateZ(-1px);
-    z-index: -1;
-  }
-  &::before {
-    left: -8px;
-    border-left: $tooltipBorder;
-  }
-  &::after {
-    right: -8px;
-    border-right: $tooltipBorder;
-  }
 }
 
 // View Transitions API animations for router navigation

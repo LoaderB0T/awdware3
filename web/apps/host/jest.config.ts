@@ -1,3 +1,4 @@
+/** @jest-config-loader ts-node */
 /* eslint-disable */
 import { getConfig } from '../../config/jest.config';
 

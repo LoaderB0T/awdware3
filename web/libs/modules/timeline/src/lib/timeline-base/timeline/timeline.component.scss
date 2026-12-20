@@ -68,7 +68,7 @@ $sectionSize: 220px;
         height: 100%;
         width: 40px;
       }
-      i {
+      jig-icon {
         transition:
           font-size vars.$tranSlowLinear,
           color vars.$tranSlowLinear;
@@ -78,13 +78,13 @@ $sectionSize: 220px;
         }
       }
       &.selected {
-        i.lvl1 {
+        jig-icon.lvl1 {
           font-size: 18px;
         }
-        i.lvl2 {
+        jig-icon.lvl2 {
           font-size: 26px;
         }
-        i.lvl3 {
+        jig-icon.lvl3 {
           font-size: 34px;
           color: vars.$colorAccent2;
         }

@@ -24,13 +24,19 @@
       }
     }
     @if (!skip() && !done()) {
-      <button class="action-icon skip" (click)="fastForward()">
-        <i aria-hidden="true" class="fa-light fa-forward"></i>
+      <button jigButton kind="action" class="action-icon skip" aria-label="Skip" (click)="fastForward()">
+        <jig-icon [icon]="iconSkip" />
       </button>
     }
     @if (done()) {
-      <button class="action-icon restart" (click)="restart()">
-        <i aria-hidden="true" class="fa-light fa-arrow-rotate-right"></i>
+      <button
+        jigButton
+        kind="action"
+        class="action-icon restart"
+        aria-label="Restart"
+        (click)="restart()"
+      >
+        <jig-icon [icon]="iconRestart" />
       </button>
     }
   </div>

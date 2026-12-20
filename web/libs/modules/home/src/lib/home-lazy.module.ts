@@ -1,13 +1,19 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { Router, Routes } from '@angular/router';
+import tablerHomeHeart from '@iconify/icons-tabler/home-heart.js';
+import tablerHome from '@iconify/icons-tabler/home.js';
+import tablerListCheck from '@iconify/icons-tabler/list-check.js';
+import tablerList from '@iconify/icons-tabler/list.js';
+import tablerUser from '@iconify/icons-tabler/user.js';
 import { RouterEntryService } from 'ng-dynamic-mf';
 
-import { PreloadService, MenuItem, MenuService, randomInt } from '@awdlab/shared';
+import { PreloadService, MenuIcon, MenuItem, MenuService, randomInt } from '@awdlab/shared';
 
 import { contacts } from './about/contacts';
 import { knowledge } from './skills/knowledge';
 import { skills } from './skills/skills';
+import { userIcons } from './user-icons';
 
 const routes: Routes = [
   {
@@ -22,23 +28,12 @@ const routes: Routes = [
   },
 ];
 
-const userIcons = [
-  'user-bounty-hunter',
-  'user-astronaut',
-  'user-ninja',
-  'user-alien',
-  'user-secret',
-  'user-robot',
-  'user-cowboy',
-  'user-tie',
-];
-
 @NgModule({
   declarations: [],
   imports: [CommonModule],
 })
 export class HomeLazyModule {
-  private _currentUserIcon = '';
+  private _currentUserIcon?: MenuIcon;
 
   constructor(
     routerEntryService: RouterEntryService,
@@ -47,14 +42,6 @@ export class HomeLazyModule {
     preloadService: PreloadService
   ) {
     routerEntryService.registerRoutes(routes);
-    preloadService.addIcons([
-      ...userIcons,
-      'house-blank',
-      'house-user',
-      'user',
-      'list',
-      'list-check',
-    ]);
     preloadService.addImages(contacts.map(c => `assets/home/img/logo_${c.image}.svg`));
     preloadService.addImages(
       skills.map(
@@ -67,15 +54,15 @@ export class HomeLazyModule {
     const menuItems: MenuItem[] = [
       {
         id: 'home',
-        icon: 'house-blank',
-        iconActive: 'house-user',
+        icon: tablerHome,
+        iconActive: tablerHomeHeart,
         title: 'Home',
         action: () => router.navigate(['home'], { preserveFragment: true }),
         order: 1,
       },
       {
         id: 'about',
-        icon: 'user',
+        icon: tablerUser,
         title: 'About',
         action: () => {
           router.navigate(['home/about'], { preserveFragment: true });
@@ -85,8 +72,8 @@ export class HomeLazyModule {
       },
       {
         id: 'skills',
-        icon: 'list',
-        iconActive: 'list-check',
+        icon: tablerList,
+        iconActive: tablerListCheck,
         title: 'Skills',
         action: () => router.navigate(['home/skills'], { preserveFragment: true }),
         order: 3,
@@ -95,12 +82,9 @@ export class HomeLazyModule {
     menuService.addMenuItems(...menuItems);
   }
 
-  private randomuserIcon(): string {
-    let newIcon = this._currentUserIcon;
-    while (newIcon === this._currentUserIcon) {
-      newIcon = userIcons[randomInt(0, userIcons.length - 1)];
-    }
-    this._currentUserIcon = newIcon;
-    return newIcon;
+  private randomuserIcon(): MenuIcon {
+    const others = userIcons.filter(icon => icon !== this._currentUserIcon);
+    this._currentUserIcon = others[randomInt(0, others.length - 1)];
+    return this._currentUserIcon;
   }
 }

@@ -23,9 +23,9 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { RectParticle } from 'confetti.ts';
-import { legalClient } from '@awdlab/account/legal';
 import { Subscription } from 'rxjs';
 
+import { legalClient } from '@awdlab/account/legal';
 import {
   PreloadService,
   MenuService,
@@ -181,9 +181,6 @@ export class BaseComponent implements AfterViewInit, OnInit, OnDestroy {
     this._routerSubscription?.unsubscribe();
   }
 
-  protected get preloadIcons$() {
-    return this._preloadService.icons$;
-  }
   protected get preloadImgs$() {
     return this._preloadService.imgs$;
   }

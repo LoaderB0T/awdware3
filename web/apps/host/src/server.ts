@@ -18,7 +18,9 @@ const browserDistFolder = resolve(serverDistFolder, '../browser');
 // Server rendering gets environment.json from disk. Fetching it from the site's own public URL
 // went through DNS on every render, and a short DNS hiccup on the server answered 500.
 const environmentPath = resolve(browserDistFolder, 'environment.json');
-const environment = existsSync(environmentPath) ? JSON.parse(readFileSync(environmentPath, 'utf-8')) : undefined;
+const environment = existsSync(environmentPath)
+  ? JSON.parse(readFileSync(environmentPath, 'utf-8'))
+  : undefined;
 
 const app = express();
 app.use(
@@ -33,7 +35,12 @@ app.use(
   })
 );
 
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({
+  // SSR answers only for the target's own host (localhost is always allowed).
+  allowedHosts: environment?.appUrl ? [environment.appUrl] : [],
+  // Traefik in front sets these; see https://angular.dev/best-practices/security#configuring-trusted-proxy-headers
+  trustProxyHeaders: ['x-forwarded-host', 'x-forwarded-proto'],
+});
 
 /**
  * Example Express Rest API endpoints can be defined here.

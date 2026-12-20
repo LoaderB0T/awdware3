@@ -1,15 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import tablerCircleArrowRight from '@iconify/icons-tabler/circle-arrow-right.js';
+import tablerCircle from '@iconify/icons-tabler/circle.js';
+
+import { JigIcon } from '@awdlab/jig/icon';
 
 import { timelime, TimelineEntryViewModel } from '../timeline';
 
 @Component({
   selector: 'awd-timeline',
-  imports: [],
+  imports: [JigIcon],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimelineComponent {
+  protected readonly iconDot = tablerCircle;
+  protected readonly iconCurrent = tablerCircleArrowRight;
+
   public selectedId = input<string | undefined>();
 
   protected readonly refinedTimeline = timelime.map(entry => {

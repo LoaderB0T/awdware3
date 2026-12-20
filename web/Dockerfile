@@ -1,28 +1,27 @@
-# stage 1
-FROM node:alpine AS builder
-
-RUN npm install -g pnpm@10.24.0
+# stage 1: build the Angular SSR app
+FROM mirror.gcr.io/library/node:24-slim AS builder
 
 WORKDIR /app
 
-COPY package.json .
-COPY pnpm-lock.yaml .
-COPY .npmrc .
-RUN pnpm install
+RUN corepack enable
 
+# Install dependencies (own layer, so unchanged deps skip reinstall)
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc ./
+RUN pnpm install --frozen-lockfile
+
+# Build the app
 COPY . .
-
 RUN pnpm nx build host
 
-# stage 2
-FROM node:22-alpine
+# stage 2: run the SSR server. The server bundle is self-contained.
+FROM mirror.gcr.io/library/node:24-slim
 
-COPY config/angular.conf /etc/nginx/angular.conf
-COPY config/nginx.conf /etc/nginx/nginx.conf
-COPY config/security-headers.conf /etc/nginx/security-headers.conf
+WORKDIR /app
 
 COPY --from=builder /app/dist/apps/host ./
-ENV PORT 80
-CMD node server/server.mjs
+# environment.json differs per target: the deployment mounts it over this default.
+ENV NODE_ENV=production
+ENV PORT=80
+CMD ["node", "server/server.mjs"]
 
 EXPOSE 80

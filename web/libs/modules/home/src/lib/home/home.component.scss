@@ -45,16 +45,11 @@
       position: absolute;
       bottom: -40px;
       font-size: 28px;
-      @include vars.gradient-text;
       @include vars.not-phone {
         left: 0;
       }
       @include vars.phone {
         left: 10px;
-      }
-      @include vars.clickable;
-      &:focus-visible {
-        color: vars.$colorAccent2;
       }
     }
   }

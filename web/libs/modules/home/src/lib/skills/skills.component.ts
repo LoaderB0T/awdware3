@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { TooltipDirective } from '@awdlab/shared';
+import { JigTooltip } from '@awdlab/jig/tooltip';
 
 import { knowledge } from './knowledge';
 import { skills } from './skills';
 import { LogoService } from '../services/logo.service';
 
 @Component({
-  imports: [TranslatePipe, TooltipDirective],
+  imports: [TranslatePipe, JigTooltip],
   selector: 'awd-skills',
   templateUrl: 'skills.component.html',
   styleUrls: ['skills.component.scss'],
