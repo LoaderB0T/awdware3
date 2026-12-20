@@ -1,5 +1,6 @@
 import { inject, Injectable, DOCUMENT } from '@angular/core';
-import { environment } from 'ng-dynamic-mf/environment';
+
+import { environment } from '@awdlab/shared';
 
 type TrackType = (() => void) | ((eventName: string, data?: any) => void);
 

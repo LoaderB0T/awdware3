@@ -3,11 +3,10 @@ import { inject, NgModule } from '@angular/core';
 import { Router, RouterModule, Routes } from '@angular/router';
 import tablerTimelineEvent from '@iconify/icons-tabler/timeline-event.js';
 import tablerTimeline from '@iconify/icons-tabler/timeline.js';
-import { RouterEntryService } from 'ng-dynamic-mf';
 
 import { IsProdService, MenuItem, MenuService } from '@awdlab/shared';
 
-const routes: Routes = [
+export const timelineRoutes: Routes = [
   {
     path: 'timeline',
     loadChildren: () => import('./timeline.module').then(m => m.TimelineModule),
@@ -21,7 +20,6 @@ const routes: Routes = [
 })
 export class TimelineLazyModule {
   constructor() {
-    inject(RouterEntryService).registerRoutes(routes);
     const router = inject(Router);
     const menuItems: MenuItem[] = [
       {

@@ -1,9 +1,11 @@
 export * from './lib/components/card/card.component';
 
+export * from './lib/environment/environment';
 export * from './lib/theme/awdware.theme';
 export * from './lib/models/menu-item.model';
 
 export * from './lib/services/cookie.service';
+export * from './lib/services/html-head.service';
 export * from './lib/services/is-prod.service';
 export * from './lib/services/preload.service';
 export * from './lib/services/storage.service';

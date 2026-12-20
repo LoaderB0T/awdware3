@@ -10,7 +10,7 @@
           }
         </h1>
       } @else {
-        <h1>{{ 'about.thisIsMe' | translate }}</h1>
+        <h1>{{ t.about_thisIsMe() }}</h1>
       }
       <span class="details">
         @if (!langChanged()) {
@@ -18,7 +18,7 @@
         } @else {
           <span
             ><span class="comment">tl;dr:</span> <br />{{
-              'about.overview' | translate: { age }
+              t.about_overview({ age })
             }}</span
           >
         }
@@ -31,15 +31,15 @@
 
   <div class="short-description-container">
     <div class="header">
-      <h2>{{ 'about.description.title' | translate }}</h2>
+      <h2>{{ t.about_description_title() }}</h2>
     </div>
     <p>
-      {{ 'about.description.intro' | translate }}
+      {{ t.about_description_intro() }}
     </p>
     <p>
-      {{ 'about.description.bachelor' | translate }}
+      {{ t.about_description_bachelor() }}
       <a
-        [href]="'about.description.bachelorLink' | translate"
+        [href]="t.about_description_bachelorLink()"
         class="fancy-link"
         data-umami-event="external-link-skills"
         data-umami-event-thing="scientificProgramming"
@@ -47,9 +47,9 @@
       >
         Scientific Programming</a
       >
-      {{ 'about.description.bachelorFrom' | translate }}
+      {{ t.about_description_bachelorFrom() }}
       <a
-        [href]="'about.description.bachelorFromLink' | translate"
+        [href]="t.about_description_bachelorFromLink()"
         class="fancy-link"
         data-umami-event="external-link-skills"
         data-umami-event-thing="fh-aachen"
@@ -61,7 +61,7 @@
   </div>
   <div class="contact-container">
     <div class="header">
-      <h2>{{ 'about.contactTitle' | translate }}</h2>
+      <h2>{{ t.about_contactTitle() }}</h2>
     </div>
     <div class="logos">
       @for (contact of contacts; track contact.link) {

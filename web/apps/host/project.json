@@ -39,10 +39,7 @@
             "output": "/assets/timeline"
           }
         ],
-        "styles": [
-          "apps/host/src/styles.scss",
-          "libs/modules/projects/src/public.scss"
-        ],
+        "styles": ["apps/host/src/styles.scss", "libs/modules/projects/src/public.scss"],
         "scripts": [],
         "stylePreprocessorOptions": {
           "includePaths": ["libs/styles/src/lib"]
@@ -82,9 +79,6 @@
       "options": {
         "commands": ["eslint {projectRoot}"]
       }
-    },
-    "test": {
-      "outputs": ["{workspaceRoot}/coverage/apps/host"]
     },
     "serve": {
       "executor": "@angular/build:dev-server",

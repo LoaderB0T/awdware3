@@ -20,23 +20,18 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Use Node.js 24.x
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          # the version comes from packageManager
+          package_json_file: web/package.json
+          cache: true
+          cache_dependency_path: |
+            web/pnpm-lock.yaml
+            tests/pnpm-lock.yaml
+      - name: Use Node.js 26.x
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 24.x
-      - name: Install pnpm
-        run: npm i -g pnpm
-
-      - name: Cache node modules
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        env:
-          cache-name: cache-pnpm-web
-        with:
-          # pnpm cache files are stored in `~/.pnpm-store` on Linux/macOS
-          path: ~/.pnpm-store
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
+          node-version: 26.x
 
       - name: Install
         run: pnpm i
@@ -44,6 +39,8 @@ jobs:
         run: pnpm nx build host
       - name: Lint
         run: pnpm run lint
+      - name: Unit tests
+        run: pnpm nx run-many -t test
 
         # Prepare the tests
 

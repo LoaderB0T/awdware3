@@ -1,7 +1,3 @@
 {
-  "extends": "../../config/tsconfig/app/tsconfig.json",
-  "exclude": ["jest.config.ts"],
-  "compilerOptions": {
-    "ignoreDeprecations": "6.0"
-  }
+  "extends": "../../config/tsconfig/app/tsconfig.json"
 }

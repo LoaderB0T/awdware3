@@ -1,10 +1,14 @@
-ignoredBuiltDependencies:
-  - '@parcel/watcher'
-  - less
-  - lmdb
-  - msgpackr-extract
-  - typed.ts
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: true
+  lmdb: false
+  msgpackr-extract: false
+  nx: true
+  typed.ts: false
 
-onlyBuiltDependencies:
-  - esbuild
-  - nx
+# Our own packages (we publish them): no release-age wait.
+minimumReleaseAgeExclude:
+  - '@awdlab/*'
+
+publicHoistPattern:
+  - '@angular/build*'

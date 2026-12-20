@@ -14,14 +14,14 @@ import {
   withNoIncrementalHydration,
 } from '@angular/platform-browser';
 import { provideRouter, withViewTransitions } from '@angular/router';
-import { MissingTranslationHandler, provideTranslateService } from '@ngx-translate/core';
-import { Environment, ɵinitializeEnvironment, setWindow } from 'ng-dynamic-mf/environment';
 
 import { HomeLazyModule } from '@awdlab/home';
 import { provideJigControls, withAutoColorScheme } from '@awdlab/jig/api/ng';
 import { ProjectsLazyModule } from '@awdlab/projects';
 import {
   awdware,
+  Environment,
+  initializeEnvironment,
   provideAwdColorSchemeStorage,
   ThemeService,
   TranslationService,
@@ -29,7 +29,6 @@ import {
 import { TimelineLazyModule } from '@awdlab/timeline';
 
 import { routes } from './routes';
-import { MyMissingTranslationHandler } from './services/my-missing-translation-handler';
 
 const appModules = [HomeLazyModule, ProjectsLazyModule, TimelineLazyModule];
 
@@ -55,15 +54,9 @@ export const appConfig: ApplicationConfig = {
         skipInitialTransition: true,
       })
     ),
-    provideTranslateService({
-      missingTranslationHandler: {
-        provide: MissingTranslationHandler,
-        useClass: MyMissingTranslationHandler,
-      },
-    }),
     provideAppInitializer(async () => {
       inject(ThemeService).init();
-      inject(TranslationService).init();
+      const translations = inject(TranslationService).init();
       const win = inject(DOCUMENT).defaultView;
       // On the server, server.ts hands over environment.json (no network); in the browser, fetch it.
       const context = inject(REQUEST_CONTEXT, { optional: true }) as {
@@ -72,10 +65,8 @@ export const appConfig: ApplicationConfig = {
       const env =
         context?.environment ??
         (await fetch(`${win?.location.origin}/environment.json`).then(r => r.json()));
-      if (win) {
-        setWindow(win);
-      }
-      ɵinitializeEnvironment(env);
+      initializeEnvironment(env);
+      await translations;
     }),
     provideHttpClient(withFetch()),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),

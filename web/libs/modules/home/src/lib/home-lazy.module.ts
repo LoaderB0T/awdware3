@@ -6,7 +6,6 @@ import tablerHome from '@iconify/icons-tabler/home.js';
 import tablerListCheck from '@iconify/icons-tabler/list-check.js';
 import tablerList from '@iconify/icons-tabler/list.js';
 import tablerUser from '@iconify/icons-tabler/user.js';
-import { RouterEntryService } from 'ng-dynamic-mf';
 
 import { PreloadService, MenuIcon, MenuItem, MenuService, randomInt } from '@awdlab/shared';
 
@@ -15,7 +14,7 @@ import { knowledge } from './skills/knowledge';
 import { skills } from './skills/skills';
 import { userIcons } from './user-icons';
 
-const routes: Routes = [
+export const homeRoutes: Routes = [
   {
     path: 'home',
     loadChildren: () => import('./home.module').then(m => m.HomeModule),
@@ -36,12 +35,10 @@ export class HomeLazyModule {
   private _currentUserIcon?: MenuIcon;
 
   constructor(
-    routerEntryService: RouterEntryService,
     menuService: MenuService,
     router: Router,
     preloadService: PreloadService
   ) {
-    routerEntryService.registerRoutes(routes);
     preloadService.addImages(contacts.map(c => `assets/home/img/logo_${c.image}.svg`));
     preloadService.addImages(
       skills.map(

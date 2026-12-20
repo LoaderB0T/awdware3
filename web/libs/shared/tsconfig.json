@@ -1,6 +1,3 @@
 {
-  "extends": "../../config/tsconfig/lib/tsconfig.json",
-  "compilerOptions": {
-    "ignoreDeprecations": "6.0"
-  }
+  "extends": "../../config/tsconfig/lib/tsconfig.json"
 }

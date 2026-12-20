@@ -24,5 +24,11 @@
     "workingWith": "Currently mainly working with:",
     "alsoKnowledgeableIn": "But of course, there is more:",
     "loadMore": "Load more"
+  },
+  "myProjects": "My Projects",
+  "viewProject": "View Project",
+  "timeline": {
+    "title": "History of awdware",
+    "fullscreen": "Fullscreen"
   }
 }

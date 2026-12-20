@@ -2,13 +2,12 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { Router, RouterModule, Routes } from '@angular/router';
 import { CircleParticle } from 'confetti.ts';
-import { RouterEntryService } from 'ng-dynamic-mf';
 
 import { MenuItem, MenuService } from '@awdlab/shared';
 
 import { blockIcon, blockQuestionIcon } from './block-icons';
 
-const routes: Routes = [
+export const projectsRoutes: Routes = [
   {
     path: 'projects',
     loadChildren: () => import('./projects.module').then(m => m.ProjectsModule),
@@ -32,8 +31,7 @@ export class ProjectsLazyModule {
     '#ed09d3',
     '#ed093e',
   ];
-  constructor(routerEntryService: RouterEntryService, menuService: MenuService, router: Router) {
-    routerEntryService.registerRoutes(routes);
+  constructor(menuService: MenuService, router: Router) {
     const menuItems: MenuItem[] = [
       {
         id: 'projects',
