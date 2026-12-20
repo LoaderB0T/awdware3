@@ -1,25 +1,24 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Typed } from 'typed.ts';
 
 import { CardComponent, TranslationService } from '@awdlab/shared';
 
-import { contacts } from './contacts';
 import { LogoService } from '../services/logo.service';
+import { contacts } from './contacts';
 
 const typedFac = Typed.factory({
   setUp: () => signal(''),
   update: (sig, text) => sig.set(text),
 });
 @Component({
-  imports: [TranslatePipe, CardComponent],
+  imports: [CardComponent],
   selector: 'awd-about',
   templateUrl: 'about.component.html',
   styleUrls: ['about.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutComponent implements OnInit {
-  private readonly _translateService = inject(TranslateService);
+  protected readonly t = inject(TranslationService).translations;
   private readonly _translationService = inject(TranslationService);
   public readonly logoService = inject(LogoService);
 
@@ -55,8 +54,8 @@ export class AboutComponent implements OnInit {
   }
 
   private async typeIntro(): Promise<void> {
-    const thisIsMe = this._translateService.instant('about.thisIsMe');
-    const overview = this._translateService.instant('about.overview', { age: this.age });
+    const thisIsMe = this.t.about_thisIsMe();
+    const overview = this.t.about_overview({ age: this.age });
     this.typingHeading.wait(750).type('<-- ', { className: 'arrow' }); // arrow class is used in mobile view to hide the arrow
     this.typingHeading.type(thisIsMe);
     await this.typingHeading.run();

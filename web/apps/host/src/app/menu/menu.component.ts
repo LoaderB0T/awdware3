@@ -15,7 +15,6 @@ import { JigIcon } from '@awdlab/jig/icon';
 import { MenuItem, MenuService, ThemeService, TranslationService } from '@awdlab/shared';
 
 @Component({
-  standalone: true,
   selector: 'awd-menu',
   imports: [JigIcon],
   templateUrl: 'menu.component.html',
@@ -72,12 +71,10 @@ export class MenuComponent {
 
   // @todo change to interactive ui
   public switchLanguage() {
-    const lid = this._translationService.langId;
-    this._translationService.setLanguage(lid === 'en' ? 'de' : 'en');
-    this._analyticsService.analytics.track('menu.switchLanguage', {
-      from: lid,
-      to: this._translationService.langId,
-    });
+    const from = this._translationService.langId;
+    const to = from === 'en' ? 'de' : 'en';
+    this._translationService.setLanguage(to);
+    this._analyticsService.analytics.track('menu.switchLanguage', { from, to });
   }
 
   public switchTheme() {

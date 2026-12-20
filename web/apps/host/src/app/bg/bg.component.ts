@@ -1,15 +1,15 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 
 @Component({
-  standalone: true,
   imports: [AsyncPipe],
   selector: 'awd-bg',
   templateUrl: './bg.component.html',
   styleUrls: ['./bg.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'handleKeyboardEvent($event)' },
 })
 export class BgComponent implements OnInit {
   public key_a$ = new BehaviorSubject(false);
@@ -24,7 +24,6 @@ export class BgComponent implements OnInit {
   private readonly timer_w = this.$timer_w.asObservable();
   private readonly timer_d = this.$timer_d.asObservable();
 
-  @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     const focusedElem = document.activeElement;
     if (focusedElem) {

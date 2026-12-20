@@ -7,7 +7,7 @@
   "tags": [],
   "targets": {
     "test": {
-      "outputs": ["{workspaceRoot}/coverage/libs/shared"]
+      "executor": "@angular/build:unit-test"
     },
     "lint": {
       "executor": "nx:run-commands",

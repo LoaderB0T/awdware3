@@ -1,5 +1,5 @@
 <div class="skills-container">
-  <h2>{{ 'about.workingWith' | translate }}</h2>
+  <h2>{{ t.about_workingWith() }}</h2>
   <div class="logos">
     @for (skill of skills; track skill) {
       <a
@@ -19,7 +19,7 @@
       </a>
     }
   </div>
-  <h2>{{ 'about.alsoKnowledgeableIn' | translate }}</h2>
+  <h2>{{ t.about_alsoKnowledgeableIn() }}</h2>
   <div class="logos more">
     @for (knownThing of knowledge; track knownThing) {
       <a

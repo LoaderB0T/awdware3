@@ -6,17 +6,6 @@
   "projectType": "library",
   "tags": [],
   "targets": {
-    "test": {
-      "inputs": [
-        "default",
-        "^production",
-        "{workspaceRoot}/jest.preset.js",
-        {
-          "externalDependencies": ["jest", "jest-preset-angular"]
-        }
-      ],
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"]
-    },
     "lint": {
       "executor": "nx:run-commands",
       "options": {

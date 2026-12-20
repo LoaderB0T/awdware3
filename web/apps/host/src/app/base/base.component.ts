@@ -5,7 +5,6 @@ import {
   Component,
   computed,
   effect,
-  HostListener,
   inject,
   OnDestroy,
   OnInit,
@@ -51,12 +50,12 @@ const konamiCode = [
 ];
 
 @Component({
-  standalone: true,
   imports: [BgComponent, MenuComponent, RouterOutlet, AsyncPipe],
   selector: 'awd-base',
   templateUrl: './base.component.html',
   styleUrls: ['./base.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'handleKeyboardEvent($event)' },
 })
 export class BaseComponent implements AfterViewInit, OnInit, OnDestroy {
   private static readonly VIEW_TRANSITION_CLEANUP_DELAY_MS = 300;
@@ -92,7 +91,6 @@ export class BaseComponent implements AfterViewInit, OnInit, OnDestroy {
   private readonly _viewTransitionName = signal<string | null>(null);
   private _routerSubscription?: Subscription;
 
-  @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     const focusedElem = document.activeElement;
     if (focusedElem && focusedElem instanceof HTMLInputElement && focusedElem.type === 'password') {

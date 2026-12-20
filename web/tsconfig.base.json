@@ -4,7 +4,7 @@
     "rootDir": ".",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
@@ -15,22 +15,19 @@
     "lib": ["es2017", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "@awdlab/analytics": ["libs/analytics/src/index.ts"],
-      "@awdlab/bootstrap": ["libs/bootstrap/src/index.ts"],
-      "@awdlab/externals": ["libs/externals/src/index.ts"],
-      "@awdlab/home": ["libs/modules/home/src/index.ts"],
-      "@awdlab/projects": ["libs/modules/projects/src/index.ts"],
-      "@awdlab/shared": ["libs/shared/src/index.ts"],
-      "@awdlab/styles": ["libs/styles/src/index.ts"],
-      "@awdlab/timeline": ["libs/modules/timeline/src/index.ts"]
+      "@awdlab/analytics": ["./libs/analytics/src/index.ts"],
+      "@awdlab/bootstrap": ["./libs/bootstrap/src/index.ts"],
+      "@awdlab/externals": ["./libs/externals/src/index.ts"],
+      "@awdlab/home": ["./libs/modules/home/src/index.ts"],
+      "@awdlab/projects": ["./libs/modules/projects/src/index.ts"],
+      "@awdlab/shared": ["./libs/shared/src/index.ts"],
+      "@awdlab/styles": ["./libs/styles/src/index.ts"],
+      "@awdlab/timeline": ["./libs/modules/timeline/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,
-    "types": ["*"],
-    "esModuleInterop": false,
-    "ignoreDeprecations": "6.0"
+    "types": ["*"]
   },
   "exclude": ["node_modules", "tmp"]
 }

@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 
 import { TranslationService } from '@awdlab/shared';
 
 @Component({
-  imports: [TranslateModule],
+  imports: [],
   templateUrl: './timeline-item-idea.component.html',
   styleUrls: ['./timeline-item-idea.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

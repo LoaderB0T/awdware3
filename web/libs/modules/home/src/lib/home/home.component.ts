@@ -9,7 +9,6 @@ import {
 import { Router } from '@angular/router';
 import tablerPlayerTrackNext from '@iconify/icons-tabler/player-track-next.js';
 import tablerRotateClockwise from '@iconify/icons-tabler/rotate-clockwise.js';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Typed } from 'typed.ts';
 
 import { AnalyticsService } from '@awdlab/analytics';
@@ -18,19 +17,19 @@ import { JigIcon } from '@awdlab/jig/icon';
 import { TranslationService } from '@awdlab/shared';
 
 @Component({
-  imports: [TranslatePipe, JigButton, JigIcon],
+  imports: [JigButton, JigIcon],
   selector: 'awd-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
+  protected readonly t = inject(TranslationService).translations;
   private readonly _typedFac = Typed.factory({
     setUp: () => signal(''),
     update: (sig, text) => sig.set(text),
   });
 
-  private readonly _translateService = inject(TranslateService);
   private readonly _translationService = inject(TranslationService);
   private readonly _router = inject(Router);
   private readonly _analyticsService = inject(AnalyticsService);
@@ -61,11 +60,11 @@ export class HomeComponent implements OnInit {
       this._typing2.reset(true),
       this._typing3.reset(true),
     ]);
-    const hi = this._translateService.instant('home.typing.hi');
-    const iam = this._translateService.instant('home.typing.iam');
-    const click = this._translateService.instant('home.typing.click');
-    const here = this._translateService.instant('home.typing.here');
-    const toLearnMore = this._translateService.instant('home.typing.toLearnMore');
+    const hi = this.t.home_typing_hi();
+    const iam = this.t.home_typing_iam();
+    const click = this.t.home_typing_click();
+    const here = this.t.home_typing_here();
+    const toLearnMore = this.t.home_typing_toLearnMore();
     this._typing1
       .wait(1500)
       .type(hi)
@@ -105,7 +104,7 @@ export class HomeComponent implements OnInit {
   }
 
   private async typeLikes() {
-    const ilike = this._translateService.instant('home.typing.ilike');
+    const ilike = this.t.home_typing_ilike();
 
     if (!this.skip()) {
       this._typing1.type(`${ilike} `);

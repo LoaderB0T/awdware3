@@ -1,55 +1,56 @@
-import { Injectable, inject, DOCUMENT } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslateService } from '@ngx-translate/core';
+import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { toTranslationsSignal } from '@ngneers/signal-translate';
 import { Subject } from 'rxjs';
+
+import { I18n } from '@awdlab/jig/i18n';
 
 import { StorageService } from './storage.service';
 
-const internalLangId = {
-  en: '',
-  de: '',
+import type en from '../i18n/en.json';
+
+export type Translations = typeof en;
+
+const languages = {
+  en: () => import('../i18n/en.json').then(m => m.default),
+  de: () => import('../i18n/de.json').then(m => m.default as Translations),
 };
-export declare type LangId = keyof typeof internalLangId;
+export type LangId = keyof typeof languages;
 
 @Injectable({
   providedIn: 'root',
 })
 export class TranslationService {
-  private readonly _translateService = inject(TranslateService);
-  private readonly _storage = inject(StorageService).init('language', 'en');
+  private readonly _storage = inject(StorageService).init<LangId>('language', 'en');
   private readonly _document = inject(DOCUMENT);
+  private readonly _jigI18n = inject(I18n, { optional: true });
+  private readonly _translations = signal<Translations | undefined>(undefined);
   private readonly _languageChanged = new Subject<LangId>();
-  public readonly languageChanged$ = this._languageChanged.asObservable();
-  public readonly currentLang = toSignal(this._languageChanged, {
-    initialValue: this._translateService.currentLang as LangId,
-  });
 
+  /** Typed translations: `translations.about_title()`, or `translations.about_overview({ age })` to interpolate. */
+  public readonly translations = toTranslationsSignal(this._translations, '_');
+  public readonly currentLang = signal<LangId>('en');
+  public readonly languageChanged$ = this._languageChanged.asObservable();
+
+  /** Loads the stored language. Await it before the first render, so SSR and hydration see final text. */
   public init() {
-    this._translateService.setDefaultLang('en');
-    this.setLanguage(this.getLanguageId());
+    return this.load(this.langId);
   }
 
-  public setLanguage(langId: LangId) {
-    this._storage.value = langId;
-    this._document.getElementsByTagName('html')[0]?.setAttribute('lang', langId);
-    this._translateService.use(langId);
+  public async setLanguage(langId: LangId) {
+    await this.load(langId);
     this._languageChanged.next(langId);
   }
 
-  private getLanguageId(): LangId {
-    const langId = this._storage.value;
-    if (langId && this.isSupportedLanguage(langId)) {
-      return langId as LangId;
-    } else {
-      return 'en';
-    }
-  }
-
   public get langId(): LangId {
-    return this.getLanguageId();
+    const langId = this._storage.value;
+    return langId && Object.hasOwn(languages, langId) ? langId : 'en';
   }
 
-  private isSupportedLanguage(lang: string): boolean {
-    return Object.prototype.hasOwnProperty.call(internalLangId, lang);
+  private async load(langId: LangId) {
+    this._translations.set(await languages[langId]());
+    this._storage.value = langId;
+    this._document.documentElement.lang = langId;
+    this._jigI18n?.setLanguage(langId);
+    this.currentLang.set(langId);
   }
 }

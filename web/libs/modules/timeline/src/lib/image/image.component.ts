@@ -1,52 +1,49 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  HostBinding,
-  HostListener,
+  inject,
   input,
-  Input,
+  numberAttribute,
   signal,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 
-function toBoolean(value: string | boolean): boolean {
-  return value !== null && `${value}` !== 'false';
-}
-function toNumber(value: string | number): number {
-  return !isNaN(parseFloat(`${value}`)) && !isNaN(Number(`${value}`)) ? Number(`${value}`) : 0;
-}
+import { TranslationService } from '@awdlab/shared';
 
 @Component({
-  imports: [TranslateModule],
+  imports: [],
   selector: 'awd-image',
   templateUrl: './image.component.html',
   styleUrls: ['./image.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.center]': 'center()',
+    '[style.--width.%]': 'width()',
+    '[style.max-height.px]': 'maxheight()',
+    '(document:keydown.escape)': 'closeFullscreen()',
+  },
 })
 export class ImageComponent {
+  protected readonly t = inject(TranslationService).translations;
   public readonly src = input.required<string>();
   public readonly alt = input.required<string>();
 
   /**
    * Set the image to be centered in the container
    */
-  @HostBinding('class.center')
-  @Input({ transform: toBoolean })
-  public center = false;
+  public readonly center = input(false, { transform: booleanAttribute });
 
   /**
    * Set the width of the image in %
    */
-  @HostBinding('style.--width.%')
-  @Input({ transform: toNumber })
-  public width = 100;
+  public readonly width = input(100, { transform: (v: unknown) => numberAttribute(v, 0) });
 
   /**
    * Set the max height of the image in px
    */
-  @HostBinding('style.max-height.px')
-  @Input({ transform: toNumber })
-  protected maxheight: number | undefined = undefined;
+  public readonly maxheight = input<number | undefined, unknown>(undefined, {
+    transform: (v: unknown) => numberAttribute(v, 0),
+  });
 
   protected readonly isFullscreen = signal(false);
   protected readonly isZoom = signal(false);
@@ -61,11 +58,5 @@ export class ImageComponent {
   protected closeFullscreen() {
     this.isFullscreen.set(false);
     this.isZoom.set(false);
-  }
-  @HostListener('document:keydown', ['$event'])
-  public keypress(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-      this.closeFullscreen();
-    }
   }
 }

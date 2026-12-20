@@ -24,5 +24,11 @@
     "workingWith": "Ich arbeite hauptsächlich mit:",
     "alsoKnowledgeableIn": "Aber es gibt natürlich noch mehr:",
     "loadMore": "Lade mehr"
+  },
+  "myProjects": "Meine Projekte",
+  "viewProject": "Projekt anzeigen",
+  "timeline": {
+    "title": "Geschichte von awdware.de",
+    "fullscreen": "Vollbild"
   }
 }

@@ -16,7 +16,7 @@
     <hr />
     @if (lang(); as lang) {
       <p>
-        {{ project.descriptions[lang] ?? repoInfo.description }}
+        {{ project().descriptions[lang] ?? repoInfo.description }}
       </p>
     }
     <hr />
@@ -45,7 +45,7 @@
       [attr.data-umami-event-project]="repoInfo.username + '/' + repoInfo.name"
       target="blank"
     >
-      {{ 'viewProject' | translate }}
+      {{ t.viewProject() }}
     </a>
   </awd-card>
 }

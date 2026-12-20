@@ -10,20 +10,20 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 
-import { CardComponent } from '@awdlab/shared';
+import { CardComponent, TranslationService } from '@awdlab/shared';
 
 import { timelime, TimelineEntry } from './timeline';
 import { TimelineComponent } from './timeline/timeline.component';
 
 @Component({
-  imports: [CommonModule, TranslateModule, TimelineComponent, CardComponent],
+  imports: [CommonModule, TimelineComponent, CardComponent],
   templateUrl: './timeline-base.component.html',
   styleUrls: ['./timeline-base.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimelineBaseComponent implements AfterViewInit {
+  protected readonly t = inject(TranslationService).translations;
   protected readonly timeline = timelime;
   private readonly _observer?: IntersectionObserver;
   protected readonly selectedId = signal<string | undefined>(undefined);

@@ -6,14 +6,14 @@
       <span class="typing" [innerHtml]="typing3()"></span>
     } @else {
       <span class="typing"
-        >{{ 'home.typing.hi' | translate }} <br />{{ 'home.typing.iam' | translate }}
-        <span class="highlight">Janik</span>. <br />{{ 'home.typing.click' | translate }}
+        >{{ t.home_typing_hi() }} <br />{{ t.home_typing_iam() }}
+        <span class="highlight">Janik</span>. <br />{{ t.home_typing_click() }}
       </span>
 
       <button class="typing fancy-link" (click)="learnMore()">
-        {{ 'home.typing.here' | translate }}
+        {{ t.home_typing_here() }}
       </button>
-      <span class="typing"> {{ 'home.typing.toLearnMore' | translate }}</span>
+      <span class="typing"> {{ t.home_typing_toLearnMore() }}</span>
     }
 
     <span class="textCursor">_</span>

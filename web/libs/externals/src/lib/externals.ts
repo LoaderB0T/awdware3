@@ -1,19 +1,18 @@
-import { AddHtmlHeadElementType } from 'ng-dynamic-mf';
-import { environment } from 'ng-dynamic-mf/environment';
+import { environment, HtmlHeadElement } from '@awdlab/shared';
 
-export const font_montserrat: AddHtmlHeadElementType = {
+export const font_montserrat: HtmlHeadElement = {
   type: 'link',
   rel: 'stylesheet',
   href: 'https://fonts.googleapis.com/css?family=Montserrat:400,700',
 };
 
-export const devicons: AddHtmlHeadElementType = {
+export const devicons: HtmlHeadElement = {
   type: 'link',
   rel: 'stylesheet',
   href: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css',
 };
 
-export const analytics: AddHtmlHeadElementType = {
+export const analytics: HtmlHeadElement = {
   type: 'script',
   data: {
     'website-id': environment['analyticsId'],
@@ -22,7 +21,7 @@ export const analytics: AddHtmlHeadElementType = {
   src: `https://analytics.${environment['appUrl']}/script.js`,
 };
 
-export const analyticsReplay: AddHtmlHeadElementType = {
+export const analyticsReplay: HtmlHeadElement = {
   type: 'script',
   data: {
     'website-id': environment['analyticsId'],

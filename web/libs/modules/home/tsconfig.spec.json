@@ -1,3 +1,4 @@
 {
-  "extends": "../../../config/tsconfig/lib/tsconfig.spec.json"
+  "extends": "../../../config/tsconfig/lib/tsconfig.spec.json",
+  "include": ["src/**/*.spec.ts", "src/**/*.d.ts"]
 }
