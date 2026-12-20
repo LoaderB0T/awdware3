@@ -3,6 +3,7 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   HostListener,
   inject,
@@ -22,9 +23,16 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { RectParticle } from 'confetti.ts';
+import { legalClient } from '@awdlab/account/legal';
 import { Subscription } from 'rxjs';
 
-import { PreloadService, MenuService, randomInt, ThemeService } from '@awdlab/shared';
+import {
+  PreloadService,
+  MenuService,
+  randomInt,
+  ThemeService,
+  TranslationService,
+} from '@awdlab/shared';
 
 import { BgComponent } from '../bg/bg.component';
 import { MenuComponent } from '../menu/menu.component';
@@ -56,6 +64,20 @@ export class BaseComponent implements AfterViewInit, OnInit, OnDestroy {
   private readonly _menuService = inject(MenuService);
   private readonly _preloadService = inject(PreloadService);
   private readonly _router = inject(Router);
+  private readonly _lang = inject(TranslationService).currentLang;
+  private readonly _legalHrefs = signal<{ label: string; href: string }[]>([]);
+  private static readonly LEGAL_LABELS: Record<string, { en: string; de: string }> = {
+    Impressum: { en: 'Imprint', de: 'Impressum' },
+    Privacy: { en: 'Privacy', de: 'Datenschutz' },
+    Terms: { en: 'Terms', de: 'Nutzungsbedingungen' },
+  };
+  protected readonly legalLinks = computed(() => {
+    const lang = this._lang() === 'de' ? 'de' : 'en';
+    return this._legalHrefs().map(l => ({
+      href: l.href,
+      label: BaseComponent.LEGAL_LABELS[l.label]?.[lang] ?? l.label,
+    }));
+  });
   private _prevActiveRoute = '';
   private _loaded = false;
   protected readonly menuOpen: Signal<boolean>;
@@ -129,6 +151,10 @@ export class BaseComponent implements AfterViewInit, OnInit, OnDestroy {
 
   public ngOnInit(): void {
     if (!this._isServer) {
+      legalClient()
+        .links()
+        .then(links => this._legalHrefs.set(links))
+        .catch(() => undefined);
       // Apply view-transition-name only during navigation to avoid stacking context issues
       this._routerSubscription = this._router.events.subscribe(event => {
         if (event instanceof NavigationStart) {
