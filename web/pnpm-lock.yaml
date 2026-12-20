@@ -210,8 +210,8 @@ importers:
         specifier: 22.3.2
         version: 22.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-server@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/router@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))
       '@awdlab/account':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@awdlab/jig':
         specifier: 0.0.15-test.38.1
         version: 0.0.15-test.38.1(e9bdd4454940a71c65b805086a1f1bd4)
@@ -551,8 +551,8 @@ packages:
       '@angular/platform-server':
         optional: true
 
-  '@awdlab/account@0.3.0':
-    resolution: {integrity: sha512-ooMR9sYW8kLzcMhFh2dv08lyoKo0X5Pkh70phemqHA3u0JdfwK0JVu9s+7QNkH6ylCq6PrbldUej8B7rjkyACQ==}
+  '@awdlab/account@0.3.1':
+    resolution: {integrity: sha512-N3J1yoOfDMLpZ2PrcJxlPvPIyVQ/WLDPXalFF/Ixrrsr3YAKHTpcDM6tOPU+4/BxxXv2Vs2e1fzbCSTKa2ceLw==}
     engines: {node: '>=22'}
     peerDependencies:
       hono: '>=4'
@@ -5794,7 +5794,7 @@ snapshots:
     optionalDependencies:
       '@angular/platform-server': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
 
-  '@awdlab/account@0.3.0': {}
+  '@awdlab/account@0.3.1': {}
 
   '@awdlab/jig-custom-types@0.0.3-test.38.1':
     dependencies:

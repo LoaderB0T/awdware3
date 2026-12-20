@@ -33,7 +33,7 @@
     "@angular/platform-server": "22.3.4",
     "@angular/router": "22.3.4",
     "@angular/ssr": "22.3.2",
-    "@awdlab/account": "0.3.0",
+    "@awdlab/account": "0.3.1",
     "@awdlab/jig": "0.0.15-test.38.1",
     "@floating-ui/dom": "^1.8.1",
     "@iconify/icons-tabler": "^1.2.95",
