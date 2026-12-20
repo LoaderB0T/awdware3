@@ -19,7 +19,7 @@ export const projects: Project[] = [
         'Es ist die dritte Iteration der awdware Website, ' +
         'welche mit modernem Angular und SSR gebaut ist.',
     },
-    gitHubUser: 'LoaderB0T',
+    gitHubUser: 'awdlab',
   },
   {
     name: 'awesome-logging',
@@ -55,7 +55,7 @@ export const projects: Project[] = [
         'paint-increment ist ein Spaßprojekt, um gemeinsam und iterativ auf einer gemeinsamen Leinwand zu malen. ' +
         'Die Idee ist es, ein T-Shirt mit Freunden zu erstellen, welches das fertige Bild und alle Iterationen darauf gedruckt hat.',
     },
-    gitHubUser: 'LoaderB0T',
+    gitHubUser: 'awdlab',
   },
   {
     name: 'typed.ts',

@@ -20,7 +20,7 @@ on:
         default: "test"
 
 env:
-  IMAGE: ghcr.io/loaderb0t/awdware3 # ghcr names must be lowercase; repository_owner is LoaderB0T
+  IMAGE: ghcr.io/awdlab/awdware3
   # Pushes always go to test; only a manual run with target "prod" goes to prod.
   TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'test' }}
 

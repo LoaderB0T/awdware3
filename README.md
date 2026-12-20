@@ -1,4 +1,4 @@
-[![Build Status](https://img.shields.io/github/actions/workflow/status/LoaderB0T/awdware3/build.yml?branch=main&style=for-the-badge)](https://github.com/LoaderB0T/awdware3/actions/workflows/build.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/awdlab/awdware3/build.yml?branch=main&style=for-the-badge)](https://github.com/awdlab/awdware3/actions/workflows/build.yml)
 [![Sonar Quality Gate](https://img.shields.io/sonar/quality_gate/LoaderB0T_awdware3?server=https%3A%2F%2Fsonarcloud.io&style=for-the-badge)](https://sonarcloud.io/summary/new_code?id=LoaderB0T_awdware3)
 [![Status](https://status.awdlab.dev/api/badge/1/status?style=for-the-badge)](https://status.awdtest.de/status/main)
 [![Uptime](https://status.awdlab.dev/api/badge/1/uptime?style=for-the-badge)](https://status.awdtest.de/status/main)
@@ -34,4 +34,4 @@ Distributed under the MIT License. See `LICENSE.txt` for more information.
 
 Janik Schumacher - [@LoaderB0T](https://twitter.com/LoaderB0T) - [linkedin](https://www.linkedin.com/in/janikschumacher/)
 
-Project Link: [https://github.com/LoaderB0T/awdware3](https://github.com/LoaderB0T/awdware3)
+Project Link: [https://github.com/awdlab/awdware3](https://github.com/awdlab/awdware3)
